@@ -12,7 +12,25 @@ credentials = service_account.Credentials.from_service_account_file(
 
 
 def get_text_sentiment(text:str) -> str:
-    
+    client = language.LanguageServiceClient.from_service_account_file(
+        key_file_path)
+    document = language.Document(
+        content=text, type_=language.Document.Type.PLAIN_TEXT)
+
+    response = client.analyze_sentiment(document=document)
+
+    sentiment = response.document_sentiment
+    score = sentiment.score
+    magnitude = sentiment.magnitude
+
+    if score >= 0.6 and magnitude >= 1.0:
+        return "Clearly Positive"
+    elif score <= -0.6 and magnitude >= 1.0:
+        return "Clearly Negative"
+    elif -0.3 < score < 0.3:
+        return "Mixed"
+    else:
+        return "Neutral"
 
 
 def get_text_entities(text:str) -> List:
