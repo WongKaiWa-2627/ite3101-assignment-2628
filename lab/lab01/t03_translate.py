@@ -47,6 +47,8 @@ def translate_to(text: str, target_language_code: str) -> str:
         translated = translated.replace(')', '')
         translated = translated.replace('Programme', 'Program')
         translated = translated.replace('Centre', 'Center')
+
+        
     return translated
 
 """
