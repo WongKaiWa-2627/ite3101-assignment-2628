@@ -34,4 +34,20 @@ def get_text_sentiment(text:str) -> str:
 
 
 def get_text_entities(text:str) -> List:
-    pass
+    client = language.LanguageServiceClient.from_service_account_file(
+        key_file_path)
+    document = language.Document(
+        content=text, type_=language.Document.Type.PLAIN_TEXT)
+
+    response = client.analyze_entities(document=document)
+
+    results = [{
+        'name': entity.name,
+        'type': entity.type_.name,
+        'salience': f"{entity.salience:.1%}",
+        'wikipedia_url': entity.metadata.get("wikipedia_url", "-"),
+        'mid': entity.metadata.get("mid", "-"),
+    } for entity in response.entities]
+
+    return results
+
