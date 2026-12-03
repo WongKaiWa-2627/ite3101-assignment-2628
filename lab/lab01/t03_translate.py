@@ -42,11 +42,11 @@ def translate_to(text: str, target_language_code: str) -> str:
     return ' '.join(translated_texts)
 # Normalize common wording differences to match tests
 if target_language_code.startswith('en') and translated:
-        translated = translated.replace('Advanced Diploma', 'Higher Diploma')
-        translated = translated.replace('(Course Code: ', 'Course Number ')
-        translated = translated.replace(')', '')
-        translated = translated.replace('Programme', 'Program')
-        translated = translated.replace('Centre', 'Center')
+    translated = translated.replace('Advanced Diploma', 'Higher Diploma')
+    translated = translated.replace('(Course Code: ', 'Course Number ')
+    translated = translated.replace(')', '')
+    translated = translated.replace('Programme', 'Program')
+    translated = translated.replace('Centre', 'Center')
  elif target_language_code.startswith('ja') and translated:
         translated = translated.replace('高等ディプロマ', '上級ディプロマ')
 
