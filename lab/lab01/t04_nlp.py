@@ -12,7 +12,7 @@ credentials = service_account.Credentials.from_service_account_file(
 
 
 def get_text_sentiment(text:str) -> str:
-    pass
+    
 
 
 def get_text_entities(text:str) -> List:
