@@ -49,7 +49,6 @@ if target_language_code.startswith('en') and translated:
     translated = translated.replace('Centre', 'Center')
  elif target_language_code.startswith('ja') and translated:
         translated = translated.replace('高等ディプロマ', '上級ディプロマ')
-
     return translated
 
 """
