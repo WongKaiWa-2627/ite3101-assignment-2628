@@ -18,4 +18,5 @@ parameters = {
 
 # https://cloud.google.com/vertex-ai/docs/generative-ai/text/test-text-prompts#generative-ai-test-text-prompt-python_vertex_ai_sdk
 def predict(prompt: str) -> str:
-    pass
+    
+    
